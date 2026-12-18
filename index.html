@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberSec Toolkit | Client-Side Security Suite</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>CyberSec Toolkit</h1>
+    <p>100% Client-Side • Zero Data Leaves Your Browser • Educational &amp; Defensive Lab</p>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="openTab('password', this)">Password Analyzer</button>
+    <button class="tab-btn" onclick="openTab('ssh', this)">SSH Log Analyzer</button>
+    <button class="tab-btn" onclick="openTab('email', this)">Phishing Header Triage</button>
+    <button class="tab-btn" onclick="openTab('docs', this)">Documentation</button>
+  </nav>
+
+  <main>
+    <!-- Tab 1: Password Strength & Entropy -->
+    <section id="password" class="tab-content active">
+      <h2>Password Strength &amp; Entropy Analyzer</h2>
+      <p>Calculates entropy bits and estimates brute-force resistance locally in JavaScript.</p>
+      <input type="text" id="pwInput" placeholder="Type a sample password to test (do not use real passwords)" oninput="analyzePassword()" />
+      <div class="meter-bg"><div id="pwBar"></div></div>
+      <div id="pwResult" class="result-box">Start typing to see analysis...</div>
+    </section>
+
+    <!-- Tab 2: SSH Log Analyzer -->
+    <section id="ssh" class="tab-content">
+      <h2>Ubuntu SSH Log Analyzer</h2>
+      <p>Paste anonymized <code>/var/log/auth.log</code> lines to detect failed login attempts by IP.</p>
+      <button class="secondary-btn" onclick="loadSampleSSH()">Load Sample Attack Log</button>
+      <textarea id="sshInput" rows="7" placeholder="Paste SSH auth.log lines here..."></textarea>
+      <button class="primary-btn" onclick="analyzeSSH()">Analyze Failed Logins</button>
+      <div id="sshResult" class="result-box">Click "Load Sample Attack Log" then "Analyze Failed Logins".</div>
+    </section>
+
+    <!-- Tab 3: Phishing Header Triage -->
+    <section id="email" class="tab-content">
+      <h2>Email Header / Phishing Triage</h2>
+      <p>Inspect raw email headers for SPF, DKIM, DMARC status and sender IP hops.</p>
+      <button class="secondary-btn" onclick="loadSampleEmail()">Load Sample Phishing Header</button>
+      <textarea id="emailInput" rows="7" placeholder="Paste raw email headers here..."></textarea>
+      <button class="primary-btn" onclick="analyzeEmail()">Inspect Headers</button>
+      <div id="emailResult" class="result-box">Click "Load Sample Phishing Header" then "Inspect Headers".</div>
+    </section>
+
+    <!-- Tab 4: Documentation for Examiners -->
+    <section id="docs" class="tab-content">
+      <h2>Project Documentation &amp; Scope</h2>
+      <ul>
+        <li><strong>Architecture:</strong> Pure static frontend (HTML, CSS, JS) hosted on GitHub Pages.</li>
+        <li><strong>Privacy Guarantee:</strong> All calculations happen locally in the browser DOM; no backend or database is used.</li>
+        <li><strong>MITRE ATT&amp;CK Mapping:</strong> Brute Force (T1110), Phishing (T1566), Valid Accounts (T1078).</li>
+        <li><strong>Ethical Scope:</strong> Designed strictly for authorized blue-team learning and awareness.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built by Bhavesh Bhardwaj • Hosted on GitHub Pages</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
